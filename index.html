@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin />
+    <link rel="stylesheet" as="style" onload="this.rel='stylesheet'" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Inter%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900"/>
+    <title>Internal Operations - Software Company</title>
+    <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0d80f2',
+                        'slate-50': '#f8fafc',
+                        'slate-100': '#f1f5f9',
+                        // Add other custom colors as needed
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .form-input {
+                @apply block w-full rounded-md border-0 py-1.5 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6;
+            }
+            .select-button-svg {
+                background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%230c151d' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+                background-repeat: no-repeat;
+                background-position: right 0.5rem center;
+                background-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body class="relative flex size-full min-h-screen flex-col bg-slate-50 justify-between group/design-root overflow-x-hidden" style='font-family: Inter, "Noto Sans", sans-serif;'>
+    
+    <!-- Main App Container -->
+    <div id="app" class="flex flex-col min-h-screen">
+        <!-- Navigation Bar -->
+        <div id="navbar" class="flex items-center bg-white p-4 pb-2 justify-between shadow-md">
+            <div id="back-button" class="hidden text-[#0c151d] flex size-12 shrink-0 items-center cursor-pointer" data-icon="ArrowLeft" data-size="24px" data-weight="regular">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                    <path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"></path>
+                </svg>
+            </div>
+            <h2 id="page-title" class="text-[#0c151d] text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Dashboard</h2>
+            <div class="flex w-12 items-center justify-end">
+                <button id="menu-button" class="text-[#0c151d]">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                        <path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div id="content" class="flex-1">
+            <!-- Dashboard Page (Default) -->
+            <div id="dashboard-page" class="page active">
+                <div class="p-4">
+                    <h2 class="text-[#0c151d] text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3 pt-5">Quick Actions</h2>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- Admin Control Card -->
+                        <div class="bg-white rounded-xl p-4 shadow-sm cursor-pointer" onclick="navigateTo('admin-panel')">
+                            <div class="text-[#0c151d] flex items-center justify-center rounded-lg bg-[#e6edf4] shrink-0 size-12 mb-3" data-icon="Users" data-size="24px" data-weight="regular">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                    <path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Z"></path>
+                                </svg>
+                            </div>
+                            <p class="text-[#0c151d] text-base font-medium leading-normal">Admin Control</p>
+                            <p class="text-[#4574a1] text-sm font-normal leading-normal">Manage admin users</p>
+                        </div>
+                        
+                        <!-- Employee Management Card -->
+                        <div class="bg-white rounded-xl p-4 shadow-sm cursor-pointer" onclick="navigateTo('employee-management')">
+                            <div class="text-[#0c151d] flex items-center justify-center rounded-lg bg-[#e6edf4] shrink-0 size-12 mb-3" data-icon="Users" data-size="24px" data-weight="regular">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                    <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm68-96a12,12,0,1,1,12-12A12,12,0,0,1,196,120Z"></path>
+                                </svg>
+                            </div>
+                            <p class="text-[#0c151d] text-base font-medium leading-normal">Employee Management</p>
+                            <p class="text-[#4574a1] text-sm font-normal leading-normal">Manage team members</p>
+                        </div>
+                        
+                        <!-- Projects Card -->
+                        <div class="bg-white rounded-xl p-4 shadow-sm cursor-pointer" onclick="navigateTo('projects')">
+                            <div class="text-[#0c151d] flex items-center justify-center rounded-lg bg-[#e6edf4] shrink-0 size-12 mb-3" data-icon="Briefcase" data-size="24px" data-weight="regular">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                    <path d="M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Z"></path>
+                                </svg>
+                            </div>
+                            <p class="text-[#0c151d] text-base font-medium leading-normal">Projects</p>
+                            <p class="text-[#4574a1] text-sm font-normal leading-normal">View and manage projects</p>
+                        </div>
+                        
+                        <!-- HRMS Card -->
+                        <div class="bg-white rounded-xl p-4 shadow-sm cursor-pointer" onclick="navigateTo('hrms')">
+                            <div class="text-[#0c151d] flex items-center justify-center rounded-lg bg-[#e6edf4] shrink-0 size-12 mb-3" data-icon="Briefcase" data-size="24px" data-weight="regular">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                    <path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"></path>
+                                </svg>
+                            </div>
+                            <p class="text-[#0c151d] text-base font-medium leading-normal">HRMS</p>
+                            <p class="text-[#4574a1] text-sm font-normal leading-normal">Human Resource Management</p>
+                        </div>
+                    </div>
+                    
+                    <h2 class="text-[#0c151d] text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3 pt-5">Recent Activity</h2>
+                    <div class="space-y-3">
+                        <div class="bg-white rounded-xl p-4 shadow-sm">
+                            <div class="flex gap-3">
+                                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10" style="background-image: url('https://i.pravatar.cc/40');"></div>
+                                <div class="flex-1">
+                                    <p class="text-[#0c151d] text-sm font-normal leading-normal">Ethan Harper created a new project: Project Phoenix</p>
+                                    <p class="text-[#4574a1] text-xs font-normal leading-normal">2 hours ago</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl p-4 shadow-sm">
+                            <div class="flex gap-3">
+                                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10" style="background-image: url('https://i.pravatar.cc/45');"></div>
+                                <div class="flex-1">
+                                    <p class="text-[#0c151d] text-sm font-normal leading-normal">Sarah Johnson updated employee profile: Michael Chen</p>
+                                    <p class="text-[#4574a1] text-xs font-normal leading-normal">5 hours ago</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl p-4 shadow-sm">
+                            <div class="flex gap-3">
+                                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10" style="background-image: url('https://i.pravatar.cc/50');"></div>
+                                <div class="flex-1">
+                                    <p class="text-[#0c151d] text-sm font-normal leading-normal">David Wilson approved invoice #INV-2023-087</p>
+                                    <p class="text-[#4574a1] text-xs font-normal leading-normal">1 day ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Panel Page -->
+            <div id="admin-panel-page" class="page hidden">
+                <h2 class="text-[#0c151d] text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Manage Admins</h2>
+                
+                <div class="flex items-center gap-4 bg-slate-50 px-4 min-h-[72px] py-2">
+                    <div class="text-[#0c151d] flex items-center justify-center rounded-lg bg-[#e6edf4] shrink-0 size-12" data-icon="Users" data-size="24px" data-weight="regular">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                            <path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Z"></path>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <p class="text-[#0c151d] text-base font-medium leading-normal">Admin Accounts</p>
+                        <p class="text-[#4574a1] text-sm font-normal leading-normal">Manage admin users and permissions</p>
+                    </div>
+                </div>
+                
+                <div class="px-4 py-3">
+                    <button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 flex-1 bg-[#0d80f2] text-white text-base font-bold leading-normal tracking-[0.015em] mb-4" onclick="navigateTo('add-admin')">
+                        <span class="truncate">Add New Admin</span>
+                    </button>
+                    
+                    <h2 class="text-[#0c151d] text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3">Current Admins</h2>
+                    
+                    <div class="space-y-3">
+                        <div class="bg-white rounded-xl p-4 shadow-sm">
+                            <div class="flex items-start gap-3">
+                                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10" style="background-image: url('https://i.pravatar.cc/30');"></div>
+                                <div class="flex-1">
+                                    <p class="text-[#0c151d] text-base font-medium leading-normal">John Smith</p>
+                                    <p class="text-[#4574a1] text-sm font-normal leading-normal">Super Admin</p>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button class="text-[#4574a1]" onclick="navigateTo('edit-admin')">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256">
+                                            <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path>
+                                        </svg>
+                                    </button>
+                                    <button class="text-[#4574a1]">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256">
+                                            <path d="M205.66,178.34a8,8,0,0,1-11.32,0L128,111.69,61.66,178.34a8,8,0,0,1-11.32-11.32L116.69,100.69,50.34,34.34a8,8,0,0,1,11.32-11.32L128,89.31l66.35-66.35a8,8,0,0,1,11.32,11.32L139.31,100.69Z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-4 shadow-sm">
+                            <div class="flex items-start gap-3">
+                                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10" style="background-image: url('https://i.pravatar.cc/35');"></div>
+                                <div class="flex-1">
+                                    <p class="text-[#0c151d] text-base font-medium leading-normal">Sarah Johnson</p>
+                                    <p class="text-[#4574a1] text-sm font-normal leading-normal">Project Manager</p>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button class="text-[#4574a1]" onclick="navigateTo('edit-admin')">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256">
+                                            <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path>
+                                        </svg>
+                                    </button>
+                                    <button class="text-[#4574a1]">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256">
+                                            <path d="M205.66,178.34a8,8,0,0,1-11.32,0L128,111.69,61.66,178.34a8,8,0,0,1-11.32-11.32L116.69,100.69,50.34,34.34a8,8,0,0,1,11.32-11.32L128,89.31l66.35-66.35a8,8,0,0,1,11.32,11.32L139.31,100.69Z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-4 shadow-sm">
+                            <div class="flex items-start gap-3">
+                                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10" style="background-image: url('https://i.pravatar.cc/40');"></div>
+                                <div class="flex-1">
+                                    <p class="text-[#0c151d] text-base font-medium leading-normal">David Wilson</p>
+                                    <p class="text-[#4574a1] text-sm font-normal leading-normal">HR Manager</p>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button class="text-[#4574a1]" onclick="navigateTo('edit-admin')">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256">
+                                            <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path>
+                                        </svg>
+                                    </button>
+                                    <button class="text-[#4574a1]">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256">
+                                            <path d="M205.66,178.34a8,8,0,0,1-11.32,0L128,111.69,61.66,178.34a8,8,0,0,1-11.32-11.32L116.69,100.69,50.34,34.34a8,8,0,0,1,11.32-11.32L128,89.31l66.35-66.35a8,8,0,0,1,11.32,11.32L139.31,100.69Z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Admin Page -->
+            <div id="add-admin-page" class="page hidden">
+                <div class="flex items-center bg-white p-4 pb-2 justify-between">
+                    <div class="text-[#0c151d] flex size-12 shrink-0 items-center cursor-pointer" data-icon="ArrowLeft" data-size="24px" data-weight="regular" onclick="navigateBack()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                            <path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-[#0c151d] text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">Add New Admin</h2>
+                </div>
+                
+                <div class="p-4">
+                    <h2 class="text-[#0c151d] text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3">Admin Details</h2>
+                    
+                    <div class="max-w-[480px] mx-auto">
+                        <div class="flex max-w-[480px] flex-wrap items-end gap-4 mb-4">
+                            <label class="flex flex-col min-w-40 flex-1">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal pb-2">Full Name</p>
+                                <input placeholder="Enter full name" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0c151d] focus:outline-0 focus:ring-0 border-none bg-[#e6edf4] focus:border-none h-14 placeholder:text-[#4574a1] p-4 text-base font-normal leading-normal" />
+                            </label>
+                        </div>
+                        
+                        <div class="flex max-w-[480px] flex-wrap items-end gap-4 mb-4">
+                            <label class="flex flex-col min-w-40 flex-1">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal pb-2">Email</p>
+                                <input placeholder="Enter admin email" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0c151d] focus:outline-0 focus:ring-0 border-none bg-[#e6edf4] focus:border-none h-14 placeholder:text-[#4574a1] p-4 text-base font-normal leading-normal" />
+                            </label>
+                        </div>
+                        
+                        <div class="flex max-w-[480px] flex-wrap items-end gap-4 mb-4">
+                            <label class="flex flex-col min-w-40 flex-1">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal pb-2">Role</p>
+                                <select class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0c151d] focus:outline-0 focus:ring-0 border-none bg-[#e6edf4] focus:border-none h-14 bg-[image:--select-button-svg] placeholder:text-[#4574a1] p-4 text-base font-normal leading-normal">
+                                    <option value="">Select role</option>
+                                    <option value="super-admin">Super Admin</option>
+                                    <option value="project-manager">Project Manager</option>
+                                    <option value="hr-manager">HR Manager</option>
+                                    <option value="finance-manager">Finance Manager</option>
+                                </select>
+                            </label>
+                        </div>
+                        
+                        <h3 class="text-[#0c151d] text-lg font-bold leading-tight tracking-[-0.015em] pb-2 pt-4">Permissions</h3>
+                        <div class="px-4">
+                            <label class="flex gap-x-3 py-3 flex-row items-center">
+                                <input type="checkbox" class="form-checkbox h-5 w-5 text-blue-600 rounded" checked>
+                                <span class="text-[#0c151d] text-base font-normal leading-normal">Admin Management</span>
+                            </label>
+                            
+                            <label class="flex gap-x-3 py-3 flex-row items-center">
+                                <input type="checkbox" class="form-checkbox h-5 w-5 text-blue-600 rounded" checked>
+                                <span class="text-[#0c151d] text-base font-normal leading-normal">Employee Management</span>
+                            </label>
+                            
+                            <label class="flex gap-x-3 py-3 flex-row items-center">
+                                <input type="checkbox" class="form-checkbox h-5 w-5 text-blue-600 rounded" checked>
+                                <span class="text-[#0c151d] text-base font-normal leading-normal">Project Management</span>
+                            </label>
+                            
+                            <label class="flex gap-x-3 py-3 flex-row items-center">
+                                <input type="checkbox" class="form-checkbox h-5 w-5 text-blue-600 rounded">
+                                <span class="text-[#0c151d] text-base font-normal leading-normal">HRMS Access</span>
+                            </label>
+                            
+                            <label class="flex gap-x-3 py-3 flex-row items-center">
+                                <input type="checkbox" class="form-checkbox h-5 w-5 text-blue-600 rounded">
+                                <span class="text-[#0c151d] text-base font-normal leading-normal">CRM Access</span>
+                            </label>
+                            
+                            <label class="flex gap-x-3 py-3 flex-row items-center">
+                                <input type="checkbox" class="form-checkbox h-5 w-5 text-blue-600 rounded">
+                                <span class="text-[#0c151d] text-base font-normal leading-normal">Invoice Management</span>
+                            </label>
+                        </div>
+                        
+                        <div class="flex max-w-[480px] flex-wrap items-end gap-4 mt-6">
+                            <button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 flex-1 bg-[#0d80f2] text-white text-base font-bold leading-normal tracking-[0.015em]" onclick="navigateTo('admin-panel')">
+                                <span class="truncate">Submit</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit Admin Page -->
+            <div id="edit-admin-page" class="page hidden">
+                <div class="flex items-center bg-white p-4 pb-2 justify-between">
+                    <div class="text-[#0c151d] flex size-12 shrink-0 items-center cursor-pointer" data-icon="ArrowLeft" data-size="24px" data-weight="regular" onclick="navigateBack()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                            <path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-[#0c151d] text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">Edit Admin</h2>
+                    <div class="flex w-12 items-center justify-end">
+                        <p class="text-[#4574a1] text-base font-bold leading-normal tracking-[0.015em] shrink-0 cursor-pointer" onclick="saveAdminChanges()">Save</p>
+                    </div>
+                </div>
+                
+                <div class="p-4">
+                    <h2 class="text-[#0c151d] text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3">Admin Details</h2>
+                    
+                    <div class="max-w-[480px] mx-auto">
+                        <div class="flex max-w-[480px] flex-wrap items-end gap-4 mb-4">
+                            <label class="flex flex-col min-w-40 flex-1">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal pb-2">Full Name</p>
+                                <input placeholder="Enter full name" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0c151d] focus:outline-0 focus:ring-0 border-none bg-[#e6edf4] focus:border-none h-14 placeholder:text-[#4574a1] p-4 text-base font-normal leading-normal" value="Sarah Johnson" />
+                            </label>
+                        </div>
+                        
+                        <div class="flex max-w-[480px] flex-wrap items-end gap-4 mb-4">
+                            <label class="flex flex-col min-w-40 flex-1">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal pb-2">Email</p>
+                                <input placeholder="Enter admin email" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0c151d] focus:outline-0 focus:ring-0 border-none bg-[#e6edf4] focus:border-none h-14 placeholder:text-[#4574a1] p-4 text-base font-normal leading-normal" value="sarah.j@example.com" />
+                            </label>
+                        </div>
+                        
+                        <div class="flex max-w-[480px] flex-wrap items-end gap-4 mb-4">
+                            <label class="flex flex-col min-w-40 flex-1">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal pb-2">Role</p>
+                                <select class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0c151d] focus:outline-0 focus:ring-0 border-none bg-[#e6edf4] focus:border-none h-14 bg-[image:--select-button-svg] placeholder:text-[#4574a1] p-4 text-base font-normal leading-normal">
+                                    <option value="">Select role</option>
+                                    <option value="super-admin">Super Admin</option>
+                                    <option value="project-manager" selected>Project Manager</option>
+                                    <option value="hr-manager">HR Manager</option>
+                                    <option value="finance-manager">Finance Manager</option>
+                                </select>
+                            </label>
+                        </div>
+                        
+                        <h3 class="text-[#0c151d] text-lg font-bold leading-tight tracking-[-0.015em] pb-2 pt-4">Permissions</h3>
+                        <div class="px-4">
+                            <label class="flex gap-x-3 py-3 flex-row items-center">
+                                <input type="checkbox" class="form-checkbox h-5 w-5 text-blue-600 rounded" checked>
+                                <span class="text-[#0c151d] text-base font-normal leading-normal">Admin Management</span>
+                            </label>
+                            
+                            <label class="flex gap-x-3 py-3 flex-row items-center">
+                                <input type="checkbox" class="form-checkbox h-5 w-5 text-blue-600 rounded" checked>
+                                <span class="text-[#0c151d] text-base font-normal leading-normal">Employee Management</span>
+                            </label>
+                            
+                            <label class="flex gap-x-3 py-3 flex-row items-center">
+                                <input type="checkbox" class="form-checkbox h-5 w-5 text-blue-600 rounded" checked>
+                                <span class="text-[#0c151d] text-base font-normal leading-normal">Project Management</span>
+                            </label>
+                            
+                            <label class="flex gap-x-3 py-3 flex-row items-center">
+                                <input type="checkbox" class="form-checkbox h-5 w-5 text-blue-600 rounded" checked>
+                                <span class="text-[#0c151d] text-base font-normal leading-normal">HRMS Access</span>
+                            </label>
+                            
+                            <label class="flex gap-x-3 py-3 flex-row items-center">
+                                <input type="checkbox" class="form-checkbox h-5 w-5 text-blue-600 rounded">
+                                <span class="text-[#0c151d] text-base font-normal leading-normal">CRM Access</span>
+                            </label>
+                            
+                            <label class="flex gap-x-3 py-3 flex-row items-center">
+                                <input type="checkbox" class="form-checkbox h-5 w-5 text-blue-600 rounded">
+                                <span class="text-[#0c151d] text-base font-normal leading-normal">Invoice Management</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Employee Management Page -->
+            <div id="employee-management-page" class="page hidden">
+                <h2 class="text-[#0c151d] text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Employee Management</h2>
+                
+                <div class="flex items-center gap-4 bg-slate-50 px-4 min-h-[72px] py-2">
+                    <div class="text-[#0c151d] flex items-center justify-center rounded-lg bg-[#e6edf4] shrink-0 size-12" data-icon="Users" data-size="24px" data-weight="regular">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                            <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm68-96a12,12,0,1,1,12-12A12,12,0,0,1,196,120Z"></path>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <p class="text-[#0c151d] text-base font-medium leading-normal">Employee Directory</p>
+                        <p class="text-[#4574a1] text-sm font-normal leading-normal">Manage your team members</p>
+                    </div>
+                </div>
+                
+                <div class="px-4 py-3">
+                    <button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 flex-1 bg-[#0d80f2] text-white text-base font-bold leading-normal tracking-[0.015em] mb-4" onclick="navigateTo('add-employee')">
+                        <span class="truncate">Add Employee</span>
+                    </button>
+                    
+                    <div class="flex gap-2 mb-4 overflow-x-auto pb-2">
+                        <button class="flex items-center justify-center rounded-lg px-4 py-2 bg-[#e6edf4] text-[#0c151d] font-medium text-sm whitespace-nowrap">All</button>
+                        <button class="flex items-center justify-center rounded-lg px-4 py-2 bg-[#e6edf4] text-[#0c151d] font-medium text-sm whitespace-nowrap">Developers</button>
+                        <button class="flex items-center justify-center rounded-lg px-4 py-2 bg-[#e6edf4] text-[#0c151d] font-medium text-sm whitespace-nowrap">Testers</button>
+                        <button class="flex items-center justify-center rounded-lg px-4 py-2 bg-[#e6edf4] text-[#0c151d] font-medium text-sm whitespace-nowrap">Sales</button>
+                        <button class="flex items-center justify-center rounded-lg px-4 py-2 bg-[#e6edf4] text-[#0c151d] font-medium text-sm whitespace-nowrap">HR/Admin</button>
+                        <button class="flex items-center justify-center rounded-lg px-4 py-2 bg-[#e6edf4] text-[#0c151d] font-medium text-sm whitespace-nowrap">Operations</button>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="bg-white rounded-xl p-4 shadow-sm cursor-pointer" onclick="navigateTo('employee-profile')">
+                            <div class="flex items-start gap-3">
+                                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10" style="background-image: url('https://i.pravatar.cc/30');"></div>
+                                <div class="flex-1">
+                                    <p class="text-[#0c151d] text-base font-medium leading-normal">Michael Chen</p>
+                                    <p class="text-[#4574a1] text-sm font-normal leading-normal">Senior Developer</p>
+                                </div>
+                                <div class="flex items-center justify-center rounded-full bg-[#e6edf4] size-8">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16px" height="16px" fill="currentColor" viewBox="0 0 256 256">
+                                        <path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-4 shadow-sm cursor-pointer" onclick="navigateTo('employee-profile')">
+                            <div class="flex items-start gap-3">
+                                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10" style="background-image: url('https://i.pravatar.cc/35');"></div>
+                                <div class="flex-1">
+                                    <p class="text-[#0c151d] text-base font-medium leading-normal">Emily Rodriguez</p>
+                                    <p class="text-[#4574a1] text-sm font-normal leading-normal">QA Tester</p>
+                                </div>
+                                <div class="flex items-center justify-center rounded-full bg-[#e6edf4] size-8">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16px" height="16px" fill="currentColor" viewBox="0 0 256 256">
+                                        <path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-4 shadow-sm cursor-pointer" onclick="navigateTo('employee-profile')">
+                            <div class="flex items-start gap-3">
+                                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10" style="background-image: url('https://i.pravatar.cc/40');"></div>
+                                <div class="flex-1">
+                                    <p class="text-[#0c151d] text-base font-medium leading-normal">James Wilson</p>
+                                    <p class="text-[#4574a1] text-sm font-normal leading-normal">Sales Executive</p>
+                                </div>
+                                <div class="flex items-center justify-center rounded-full bg-[#e6edf4] size-8">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16px" height="16px" fill="currentColor" viewBox="0 0 256 256">
+                                        <path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Employee Page -->
+            <div id="add-employee-page" class="page hidden">
+                <div class="flex items-center bg-white p-4 pb-2 justify-between">
+                    <div class="text-[#0c151d] flex size-12 shrink-0 items-center cursor-pointer" data-icon="ArrowLeft" data-size="24px" data-weight="regular" onclick="navigateBack()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                            <path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-[#0c151d] text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">Add Employee</h2>
+                </div>
+                
+                <div class="p-4">
+                    <h2 class="text-[#0c151d] text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3">Employee Details</h2>
+                    
+                    <div class="max-w-[480px] mx-auto">
+                        <div class="flex max-w-[480px] flex-wrap items-end gap-4 mb-4">
+                            <label class="flex flex-col min-w-40 flex-1">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal pb-2">Full Name</p>
+                                <input placeholder="Enter full name" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0c151d] focus:outline-0 focus:ring-0 border-none bg-[#e6edf4] focus:border-none h-14 placeholder:text-[#4574a1] p-4 text-base font-normal leading-normal" />
+                            </label>
+                        </div>
+                        
+                        <div class="flex max-w-[480px] flex-wrap items-end gap-4 mb-4">
+                            <label class="flex flex-col min-w-40 flex-1">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal pb-2">Email</p>
+                                <input placeholder="Enter employee email" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0c151d] focus:outline-0 focus:ring-0 border-none bg-[#e6edf4] focus:border-none h-14 placeholder:text-[#4574a1] p-4 text-base font-normal leading-normal" />
+                            </label>
+                        </div>
+                        
+                        <div class="flex max-w-[480px] flex-wrap items-end gap-4 mb-4">
+                            <label class="flex flex-col min-w-40 flex-1">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal pb-2">Position</p>
+                                <input placeholder="Enter position" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0c151d] focus:outline-0 focus:ring-0 border-none bg-[#e6edf4] focus:border-none h-14 placeholder:text-[#4574a1] p-4 text-base font-normal leading-normal" />
+                            </label>
+                        </div>
+                        
+                        <div class="flex max-w-[480px] flex-wrap items-end gap-4 mb-4">
+                            <label class="flex flex-col min-w-40 flex-1">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal pb-2">Department</p>
+                                <select class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0c151d] focus:outline-0 focus:ring-0 border-none bg-[#e6edf4] focus:border-none h-14 bg-[image:--select-button-svg] placeholder:text-[#4574a1] p-4 text-base font-normal leading-normal">
+                                    <option value="">Select department</option>
+                                    <option value="development">Development</option>
+                                    <option value="testing">Testing</option>
+                                    <option value="sales">Sales</option>
+                                    <option value="hr">HR/Administration</option>
+                                    <option value="operations">Operations</option>
+                                </select>
+                            </label>
+                        </div>
+                        
+                        <div class="flex max-w-[480px] flex-wrap items-end gap-4 mb-4">
+                            <label class="flex flex-col min-w-40 flex-1">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal pb-2">Joining Date</p>
+                                <input type="date" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0c151d] focus:outline-0 focus:ring-0 border-none bg-[#e6edf4] focus:border-none h-14 placeholder:text-[#4574a1] p-4 text-base font-normal leading-normal" />
+                            </label>
+                        </div>
+                        
+                        <div class="flex max-w-[480px] flex-wrap items-end gap-4 mb-4">
+                            <label class="flex flex-col min-w-40 flex-1">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal pb-2">Assigned Team Members</p>
+                                <select class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0c151d] focus:outline-0 focus:ring-0 border-none bg-[#e6edf4] focus:border-none h-14 bg-[image:--select-button-svg] placeholder:text-[#4574a1] p-4 text-base font-normal leading-normal">
+                                    <option value="one">Select team members</option>
+                                    <option value="two">John Smith</option>
+                                    <option value="three">Sarah Johnson</option>
+                                    <option value="four">David Wilson</option>
+                                </select>
+                            </label>
+                        </div>
+                        
+                        <div class="flex max-w-[480px] flex-wrap items-end gap-4 mt-6">
+                            <button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 flex-1 bg-[#0d80f2] text-white text-base font-bold leading-normal tracking-[0.015em]" onclick="navigateTo('employee-management')">
+                                <span class="truncate">Submit</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Employee Profile Page -->
+            <div id="employee-profile-page" class="page hidden">
+                <div class="flex items-center bg-white p-4 pb-2 justify-between">
+                    <div class="text-[#0c151d] flex size-12 shrink-0 items-center cursor-pointer" data-icon="ArrowLeft" data-size="24px" data-weight="regular" onclick="navigateBack()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                            <path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-[#0c151d] text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">Employee Profile</h2>
+                </div>
+                
+                <div class="p-4">
+                    <div class="bg-white rounded-xl p-6 shadow-sm mb-4">
+                        <div class="flex flex-col items-center">
+                            <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-24 h-24 mb-4" style="background-image: url('https://i.pravatar.cc/100');"></div>
+                            <h3 class="text-[#0c151d] text-xl font-bold leading-tight">Michael Chen</h3>
+                            <p class="text-[#4574a1] text-base font-normal leading-normal">Senior Developer</p>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <div class="flex justify-between py-2 border-b border-[#cddcea]">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal">Email</p>
+                                <p class="text-[#0c151d] text-base font-normal leading-normal">michael.chen@example.com</p>
+                            </div>
+                            <div class="flex justify-between py-2 border-b border-[#cddcea]">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal">Department</p>
+                                <p class="text-[#0c151d] text-base font-normal leading-normal">Software Development</p>
+                            </div>
+                            <div class="flex justify-between py-2 border-b border-[#cddcea]">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal">Joining Date</p>
+                                <p class="text-[#0c151d] text-base font-normal leading-normal">2020-05-15</p>
+                            </div>
+                            <div class="flex justify-between py-2">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal">Status</p>
+                                <span class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800">Active</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h2 class="text-[#0c151d] text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3">Performance Metrics</h2>
+                    
+                    <div class="bg-white rounded-xl p-4 shadow-sm mb-4">
+                        <div class="flex justify-between items-center mb-4">
+                            <p class="text-[#0c151d] text-base font-medium leading-normal">Last 30 Days</p>
+                            <button class="text-[#4574a1] text-sm font-medium leading-normal">View All</button>
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <div>
+                                <p class="text-[#0c151d] text-sm font-normal leading-normal mb-1">Completed Tasks</p>
+                                <div class="w-full bg-[#e6edf4] rounded-full h-2.5">
+                                    <div class="bg-[#0d80f2] h-2.5 rounded-full" style="width: 85%"></div>
+                                </div>
+                                <p class="text-[#4574a1] text-xs font-normal leading-normal text-right mt-1">85%</p>
+                            </div>
+                            
+                            <div>
+                                <p class="text-[#0c151d] text-sm font-normal leading-normal mb-1">Project Completion</p>
+                                <div class="w-full bg-[#e6edf4] rounded-full h-2.5">
+                                    <div class="bg-[#0d80f2] h-2.5 rounded-full" style="width: 92%"></div>
+                                </div>
+                                <p class="text-[#4574a1] text-xs font-normal leading-normal text-right mt-1">92%</p>
+                            </div>
+                            
+                            <div>
+                                <p class="text-[#0c151d] text-sm font-normal leading-normal mb-1">Quality Score</p>
+                                <div class="w-full bg-[#e6edf4] rounded-full h-2.5">
+                                    <div class="bg-[#0d80f2] h-2.5 rounded-full" style="width: 88%"></div>
+                                </div>
+                                <p class="text-[#4574a1] text-xs font-normal leading-normal text-right mt-1">88%</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h2 class="text-[#0c151d] text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3">Current Projects</h2>
+                    
+                    <div class="space-y-3">
+                        <div class="bg-white rounded-xl p-4 shadow-sm">
+                            <div class="flex items-center">
+                                <div class="text-[#0c151d] flex items-center justify-center rounded-lg bg-[#e6edf4] shrink-0 size-10 mr-3" data-icon="Briefcase" data-size="24px" data-weight="regular">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256">
+                                        <path d="M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Z"></path>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-[#0c151d] text-base font-medium leading-normal">Project Phoenix</p>
+                                    <div class="flex justify-between mt-1">
+                                        <span class="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-800">In Progress</span>
+                                        <p class="text-[#4574a1] text-sm font-normal leading-normal">Due: 2023-12-15</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-4 shadow-sm">
+                            <div class="flex items-center">
+                                <div class="text-[#0c151d] flex items-center justify-center rounded-lg bg-[#e6edf4] shrink-0 size-10 mr-3" data-icon="Briefcase" data-size="24px" data-weight="regular">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256">
+                                        <path d="M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Z"></path>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-[#0c151d] text-base font-medium leading-normal">Project Nova</p>
+                                    <div class="flex justify-between mt-1">
+                                        <span class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800">Completed</span>
+                                        <p class="text-[#4574a1] text-sm font-normal leading-normal">Completed: 2023-10-20</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects Page -->
+            <div id="projects-page" class="page hidden">
+                <h2 class="text-[#0c151d] text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Projects</h2>
+                
+                <div class="flex items-center gap-4 bg-slate-50 px-4 min-h-[72px] py-2">
+                    <div class="text-[#0c151d] flex items-center justify-center rounded-lg bg-[#e6edf4] shrink-0 size-12" data-icon="Briefcase" data-size="24px" data-weight="regular">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                            <path d="M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Z"></path>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <p class="text-[#0c151d] text-base font-medium leading-normal">Project Management</p>
+                        <p class="text-[#4574a1] text-sm font-normal leading-normal">Manage company projects</p>
+                    </div>
+                </div>
+                
+                <div class="px-4 py-3">
+                    <button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 flex-1 bg-[#0d80f2] text-white text-base font-bold leading-normal tracking-[0.015em] mb-4" onclick="navigateTo('add-project')">
+                        <span class="truncate">Add Project</span>
+                    </button>
+                    
+                    <div class="flex gap-2 mb-4 overflow-x-auto pb-2">
+                        <button class="flex items-center justify-center rounded-lg px-4 py-2 bg-[#e6edf4] text-[#0c151d] font-medium text-sm whitespace-nowrap">All</button>
+                        <button class="flex items-center justify-center rounded-lg px-4 py-2 bg-[#e6edf4] text-[#0c151d] font-medium text-sm whitespace-nowrap">Active</button>
+                        <button class="flex items-center justify-center rounded-lg px-4 py-2 bg-[#e6edf4] text-[#0c151d] font-medium text-sm whitespace-nowrap">Completed</button>
+                        <button class="flex items-center justify-center rounded-lg px-4 py-2 bg-[#e6edf4] text-[#0c151d] font-medium text-sm whitespace-nowrap">Pending</button>
+                        <button class="flex items-center justify-center rounded-lg px-4 py-2 bg-[#e6edf4] text-[#0c151d] font-medium text-sm whitespace-nowrap">On Hold</button>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="bg-white rounded-xl p-4 shadow-sm cursor-pointer" onclick="navigateTo('project-details')">
+                            <div class="flex items-center">
+                                <div class="text-[#0c151d] flex items-center justify-center rounded-lg bg-[#e6edf4] shrink-0 size-10 mr-3" data-icon="Briefcase" data-size="24px" data-weight="regular">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256">
+                                        <path d="M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Z"></path>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-[#0c151d] text-base font-medium leading-normal">Project Phoenix</p>
+                                    <div class="flex justify-between mt-1">
+                                        <span class="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-800">In Progress</span>
+                                        <p class="text-[#4574a1] text-sm font-normal leading-normal">Due: 2023-12-15</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-4 shadow-sm cursor-pointer" onclick="navigateTo('project-details')">
+                            <div class="flex items-center">
+                                <div class="text-[#0c151d] flex items-center justify-center rounded-lg bg-[#e6edf4] shrink-0 size-10 mr-3" data-icon="Briefcase" data-size="24px" data-weight="regular">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256">
+                                        <path d="M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Z"></path>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-[#0c151d] text-base font-medium leading-normal">Project Nova</p>
+                                    <div class="flex justify-between mt-1">
+                                        <span class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800">Completed</span>
+                                        <p class="text-[#4574a1] text-sm font-normal leading-normal">Completed: 2023-10-20</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-4 shadow-sm cursor-pointer" onclick="navigateTo('project-details')">
+                            <div class="flex items-center">
+                                <div class="text-[#0c151d] flex items-center justify-center rounded-lg bg-[#e6edf4] shrink-0 size-10 mr-3" data-icon="Briefcase" data-size="24px" data-weight="regular">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256">
+                                        <path d="M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Z"></path>
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-[#0c151d] text-base font-medium leading-normal">Client Portal</p>
+                                    <div class="flex justify-between mt-1">
+                                        <span class="inline-flex items-center rounded-full bg-yellow-100 px-2.5 py-0.5 text-xs font-medium text-yellow-800">Pending</span>
+                                        <p class="text-[#4574a1] text-sm font-normal leading-normal">Due: 2023-11-30</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Project Page -->
+            <div id="add-project-page" class="page hidden">
+                <div class="flex items-center bg-white p-4 pb-2 justify-between">
+                    <div class="text-[#0c151d] flex size-12 shrink-0 items-center cursor-pointer" data-icon="ArrowLeft" data-size="24px" data-weight="regular" onclick="navigateBack()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                            <path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-[#0c151d] text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">Add Project</h2>
+                </div>
+                
+                <div class="p-4">
+                    <h2 class="text-[#0c151d] text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3">Project Details</h2>
+                    
+                    <div class="max-w-[480px] mx-auto">
+                        <div class="flex max-w-[480px] flex-wrap items-end gap-4 mb-4">
+                            <label class="flex flex-col min-w-40 flex-1">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal pb-2">Project Name</p>
+                                <input placeholder="Enter project name" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0c151d] focus:outline-0 focus:ring-0 border-none bg-[#e6edf4] focus:border-none h-14 placeholder:text-[#4574a1] p-4 text-base font-normal leading-normal" />
+                            </label>
+                        </div>
+                        
+                        <div class="flex max-w-[480px] flex-wrap items-end gap-4 mb-4">
+                            <label class="flex flex-col min-w-40 flex-1">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal pb-2">Client Name</p>
+                                <input placeholder="Enter client name" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0c151d] focus:outline-0 focus:ring-0 border-none bg-[#e6edf4] focus:border-none h-14 placeholder:text-[#4574a1] p-4 text-base font-normal leading-normal" />
+                            </label>
+                        </div>
+                        
+                        <div class="flex max-w-[480px] flex-wrap items-end gap-4 mb-4">
+                            <label class="flex flex-col min-w-40 flex-1">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal pb-2">Project Manager</p>
+                                <select class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0c151d] focus:outline-0 focus:ring-0 border-none bg-[#e6edf4] focus:border-none h-14 bg-[image:--select-button-svg] placeholder:text-[#4574a1] p-4 text-base font-normal leading-normal">
+                                    <option value="">Select project manager</option>
+                                    <option value="john">John Smith</option>
+                                    <option value="sarah">Sarah Johnson</option>
+                                    <option value="david">David Wilson</option>
+                                </select>
+                            </label>
+                        </div>
+                        
+                        <div class="flex max-w-[480px] flex-wrap items-end gap-4 mb-4">
+                            <label class="flex flex-col min-w-40 flex-1">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal pb-2">Start Date</p>
+                                <input type="date" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0c151d] focus:outline-0 focus:ring-0 border-none bg-[#e6edf4] focus:border-none h-14 placeholder:text-[#4574a1] p-4 text-base font-normal leading-normal" />
+                            </label>
+                        </div>
+                        
+                        <div class="flex max-w-[480px] flex-wrap items-end gap-4 mb-4">
+                            <label class="flex flex-col min-w-40 flex-1">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal pb-2">Due Date</p>
+                                <input type="date" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0c151d] focus:outline-0 focus:ring-0 border-none bg-[#e6edf4] focus:border-none h-14 placeholder:text-[#4574a1] p-4 text-base font-normal leading-normal" />
+                            </label>
+                        </div>
+                        
+                        <div class="flex max-w-[480px] flex-wrap items-end gap-4 mb-4">
+                            <label class="flex flex-col min-w-40 flex-1">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal pb-2">Assigned Team Members</p>
+                                <select class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0c151d] focus:outline-0 focus:ring-0 border-none bg-[#e6edf4] focus:border-none h-14 bg-[image:--select-button-svg] placeholder:text-[#4574a1] p-4 text-base font-normal leading-normal">
+                                    <option value="one">Select team members</option>
+                                    <option value="two">Michael Chen</option>
+                                    <option value="three">Emily Rodriguez</option>
+                                    <option value="four">James Wilson</option>
+                                </select>
+                            </label>
+                        </div>
+                        
+                        <div class="flex max-w-[480px] flex-wrap items-end gap-4 mb-4">
+                            <label class="flex flex-col w-full">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal pb-2">Project Description</p>
+                                <textarea placeholder="Enter project description" class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0c151d] focus:outline-0 focus:ring-0 border-none bg-[#e6edf4] focus:border-none min-h-[100px] placeholder:text-[#4574a1] p-4 text-base font-normal leading-normal"></textarea>
+                            </label>
+                        </div>
+                        
+                        <div class="flex max-w-[480px] flex-wrap items-end gap-4 mt-6">
+                            <button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 flex-1 bg-[#0d80f2] text-white text-base font-bold leading-normal tracking-[0.015em]" onclick="navigateTo('projects')">
+                                <span class="truncate">Submit</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Details Page -->
+            <div id="project-details-page" class="page hidden">
+                <div class="flex items-center bg-white p-4 pb-2 justify-between">
+                    <div class="text-[#0c151d] flex size-12 shrink-0 items-center cursor-pointer" data-icon="ArrowLeft" data-size="24px" data-weight="regular" onclick="navigateBack()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                            <path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-[#0c151d] text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">Project Details</h2>
+                </div>
+                
+                <div class="p-4">
+                    <h2 class="text-[#0c151d] text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3">Project Overview</h2>
+                    
+                    <div class="bg-white rounded-xl p-4 shadow-sm mb-4">
+                        <div class="flex justify-between items-center mb-4">
+                            <div>
+                                <p class="text-[#0c151d] text-base font-medium leading-normal">Project Phoenix</p>
+                                <span class="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-800 mt-1">In Progress</span>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-[#4574a1] text-sm font-normal leading-normal">Due Date</p>
+                                <p class="text-[#0c151d] text-base font-medium leading-normal">December 15, 2023</p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-span-2 grid grid-cols-subgrid border-t border-t-[#cddcea] py-5">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <p class="text-[#0c151d] text-sm font-medium leading-normal">Client</p>
+                                    <p class="text-[#0c151d] text-base font-normal leading-normal">Tech Solutions Inc.</p>
+                                </div>
+                                <div>
+                                    <p class="text-[#0c151d] text-sm font-medium leading-normal">Project Manager</p>
+                                    <p class="text-[#0c151d] text-base font-normal leading-normal">Sarah Johnson</p>
+                                </div>
+                                <div>
+                                    <p class="text-[#0c151d] text-sm font-medium leading-normal">Start Date</p>
+                                    <p class="text-[#0c151d] text-base font-normal leading-normal">October 1, 2023</p>
+                                </div>
+                                <div>
+                                    <p class="text-[#0c151d] text-sm font-medium leading-normal">Status</p>
+                                    <p class="text-[#0c151d] text-base font-normal leading-normal">In Progress</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="border-t border-t-[#cddcea] pt-5">
+                            <p class="text-[#0c151d] text-sm font-medium leading-normal mb-2">Project Description</p>
+                            <p class="text-[#0c151d] text-base font-normal leading-normal">Development of a new client portal with integrated payment processing and user dashboard. Includes mobile-responsive design and API integration with third-party services.</p>
+                        </div>
+                    </div>
+                    
+                    <h2 class="text-[#0c151d] text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3">Team Members</h2>
+                    
+                    <div class="space-y-3 mb-6">
+                        <div class="bg-white rounded-xl p-4 shadow-sm">
+                            <div class="flex items-start gap-3">
+                                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10" style="background-image: url('https://i.pravatar.cc/30');"></div>
+                                <div class="flex-1">
+                                    <p class="text-[#0c151d] text-base font-medium leading-normal">Michael Chen</p>
+                                    <p class="text-[#4574a1] text-sm font-normal leading-normal">Senior Developer</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-4 shadow-sm">
+                            <div class="flex items-start gap-3">
+                                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10" style="background-image: url('https://i.pravatar.cc/35');"></div>
+                                <div class="flex-1">
+                                    <p class="text-[#0c151d] text-base font-medium leading-normal">Emily Rodriguez</p>
+                                    <p class="text-[#4574a1] text-sm font-normal leading-normal">QA Tester</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl p-4 shadow-sm">
+                            <div class="flex items-start gap-3">
+                                <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full w-10 h-10" style="background-image: url('https://i.pravatar.cc/40');"></div>
+                                <div class="flex-1">
+                                    <p class="text-[#0c151d] text-base font-medium leading-normal">James Wilson</p>
+                                    <p class="text-[#4574a1] text-sm font-normal leading-normal">Sales Executive</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h2 class="text-[#0c151d] text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3">Project Timeline</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="relative pl-8">
+                            <div class="absolute left-0 top-2 h-3 w-3 rounded-full bg-[#0d80f2]"></div>
+                            <div class="border-l-2 border-[#0d80f2] pl-4">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal">Project Kickoff</p>
+                                <p class="text-[#4574a1] text-base font-normal leading-normal">2023-10-01</p>
+                                <p class="text-[#0c151d] text-sm font-normal leading-normal mt-1">Initial project planning and requirements gathering completed.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="relative pl-8">
+                            <div class="absolute left-0 top-2 h-3 w-3 rounded-full bg-[#0d80f2]"></div>
+                            <div class="border-l-2 border-[#0d80f2] pl-4">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal">Design Phase Completed</p>
+                                <p class="text-[#4574a1] text-base font-normal leading-normal">2023-10-20</p>
+                                <p class="text-[#0c151d] text-sm font-normal leading-normal mt-1">UI/UX design approved by client.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="relative pl-8">
+                            <div class="absolute left-0 top-2 h-3 w-3 rounded-full bg-gray-300"></div>
+                            <div class="border-l-2 border-gray-300 pl-4">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal">Development Phase</p>
+                                <p class="text-[#4574a1] text-base font-normal leading-normal">2023-10-21 - 2023-12-01</p>
+                                <p class="text-[#0c151d] text-sm font-normal leading-normal mt-1">Currently in progress - 65% complete</p>
+                            </div>
+                        </div>
+                        
+                        <div class="relative pl-8">
+                            <div class="absolute left-0 top-2 h-3 w-3 rounded-full bg-gray-300"></div>
+                            <div class="border-l-2 border-gray-300 pl-4">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal">Testing Phase</p>
+                                <p class="text-[#4574a1] text-base font-normal leading-normal">2023-12-02 - 2023-12-10</p>
+                                <p class="text-[#0c151d] text-sm font-normal leading-normal mt-1">Scheduled</p>
+                            </div>
+                        </div>
+                        
+                        <div class="relative pl-8">
+                            <div class="absolute left-0 top-2 h-3 w-3 rounded-full bg-gray-300"></div>
+                            <div class="border-l-2 border-gray-300 pl-4">
+                                <p class="text-[#0c151d] text-base font-medium leading-normal">Project Delivery</p>
+                                <p class="text-[#4574a1] text-base font-normal leading-normal">2023-12-15</p>
+                                <p class="text-[#0c151d] text-sm font-normal leading-normal mt-1">Final delivery to client</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HRMS Page -->
+            <div id="hrms-page" class="page hidden">
+                <h2 class="text-[#0c151d] text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">HR Functions</h2>
+                
+                <div class="flex items-center gap-4 bg-slate-50 px-4 min-h-[72px] py-2">
+                    <div class="text-[#0c151d] flex items-center justify-center rounded-lg bg-[#e6edf4] shrink-0 size-12" data-icon="Briefcase" data-size="24px" data-weight="regular">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                            <path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"></path>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <p class="text-[#0c151d] text-base font-medium leading-normal">HR Management</p>
+                        <p class="text-[#4574a1] text-sm font-normal leading-normal">Human Resource functions</p>
+                    </div>
+                </div>
+                
+                <div class="p-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- Leave Management Card -->
+                        <div class="bg-white rounded-xl p-4 shadow-sm cursor-pointer" onclick="navigateTo('leave-management')">
+                            <div class="text-[#0c151d] flex items-center justify-center rounded-lg bg-[#e6edf4] shrink-0 size-12 mb-3" data-icon="Briefcase" data-size="24px" data-weight="regular">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                    <path d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z"></path>
+                                </svg>
+                            </div>
+                            <p class="text-[#0c151d] text-base font-medium leading-normal line-clamp-1">Leave Management</p>
+                            <p class="text-[#4574a1] text-sm font-normal leading-normal line-clamp-2">Manage employee leave requests and approvals</p>
+                        </div>
+                        
+                        <!-- Payroll Management Card -->
+                        <div class="bg-white rounded-xl p-4 shadow-sm cursor-pointer" onclick="navigateTo('payroll-management')">
+                            <div class="text-[#0c151d] flex items-center justify-center rounded-lg bg-[#e6edf4] shrink-0 size-12 mb-3" data-icon="CurrencyDollar" data-size="24px" data-weight="regular">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                    <path d="M152,120H136V56h8a32,32,0,0,1,32,32,8,8,0,0,0,16,0,48.05,48.05,0,0,0-48-48h-8V24a8,8,0,0,0-16,0V40h-8a48,48,0,0,0,0,96h8v64H104a32,32,0,0,1-32-32,8,8,0,0,0-16,0,48.05,48.05,0,0,0,48,48h16v16a8,8,0,0,0,16,0V216h16a48,48,0,0,0,0-96Zm-40,0a32,32,0,0,1,0-64h8v64Zm40,80H136V136h16a32,32,0,0,1,0,64Z"></path>
+                                </svg>
+                            </div>
+                            <p class="text-[#0c151d] text-base font-medium leading-normal line-clamp-1">Payroll Management</p>
+                            <p class="text-[#4574a1] text-sm font-normal leading-normal line-clamp-2">Process employee salaries and benefits</p>
+                        </div>
+                        
+                        <!-- Benefits Administration Card -->
+                        <div class="bg-white rounded-xl p-4 shadow-sm cursor-pointer" onclick="navigateTo('benefits-administration')">
+                            <div class="text-[#0c151d] flex items-center justify-center rounded-lg bg-[#e6edf4] shrink-0 size-12 mb-3" data-icon="Briefcase" data-size="24px" data-weight="regular">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                    <path d="M152,112a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h32A8,8,0,0,1,152,112Zm80-40V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56H80V48a24,24,0,0,1,24-24h48a24,24,0,0,1,24,24v8h40A16,16,0,0,1,232,72ZM96,56h64V48a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8Zm120,57.61V72H40v41.61A184,184,0,0,0,128,136,184,184,0,0,0,216,113.61Z"></path>
+                                </svg>
+                            </div>
+                            <p class="text-[#0c151d] text-base font-medium leading-normal line-clamp-1">Benefits Administration</p>
+                            <p class="text-[#4574a1] text-sm font-normal leading-normal line-clamp-2">Manage employee benefits and insurance</p>
+                        </div>
+                        
+                        <!-- Employee Profiles Card -->
+                        <div class="bg-white rounded-xl p-4 shadow-sm cursor-pointer" onclick="navigateTo('employee-management')">
+                            <div class="text-[#0c151d] flex items-center justify-center rounded-lg bg-[#e6edf4] shrink-0 size-12 mb-3" data-icon="Users" data-size="24px" data-weight="regular">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                    <path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Z"></path>
+                                </svg>
+                            </div>
+                            <p class="text-[#0c151d] text-base font-medium leading-normal line-clamp-1">Employee Profiles</p>
+                            <p class="text-[#4574a1] text-sm font-normal leading-normal line-clamp-2">View and manage employee information</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Bar (Bottom) -->
+            <div class="bg-white border-t border-t-[#cddcea] pt-2 pb-4 px-2">
+                <div class="flex justify-between max-w-[500px] mx-auto">
+                    <a href="#" class="flex flex-col items-center flex-1 text-center" onclick="navigateTo('dashboard')">
+                        <div class="text-[#0c151d] flex size-12 shrink-0 items-center justify-center mb-1" data-icon="House" data-size="24px" data-weight="regular">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                <path d="M216,112,136,40,56,112v88a8,8,0,0,0,8,8H96V152a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v56h32a8,8,0,0,0,8-8Z"></path>
+                            </svg>
+                        </div>
+                        <p class="text-[#4574a1] text-xs font-medium leading-normal tracking-[0.015em]">Dashboard</p>
+                    </a>
+                    
+                    <a href="#" class="flex flex-col items-center flex-1 text-center" onclick="navigateTo('admin-panel')">
+                        <div class="text-[#0c151d] flex size-12 shrink-0 items-center justify-center mb-1" data-icon="Users" data-size="24px" data-weight="regular">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                <path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Z"></path>
+                            </svg>
+                        </div>
+                        <p class="text-[#4574a1] text-xs font-medium leading-normal tracking-[0.015em]">Admins</p>
+                    </a>
+                    
+                    <a href="#" class="flex flex-col items-center flex-1 text-center" onclick="navigateTo('employee-management')">
+                        <div class="text-[#0c151d] flex size-12 shrink-0 items-center justify-center mb-1" data-icon="Users" data-size="24px" data-weight="regular">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm68-96a12,12,0,1,1,12-12A12,12,0,0,1,196,120Z"></path>
+                            </svg>
+                        </div>
+                        <p class="text-[#4574a1] text-xs font-medium leading-normal tracking-[0.015em]">Employees</p>
+                    </a>
+                    
+                    <a href="#" class="flex flex-col items-center flex-1 text-center" onclick="navigateTo('projects')">
+                        <div class="text-[#0c151d] flex size-12 shrink-0 items-center justify-center mb-1" data-icon="Briefcase" data-size="24px" data-weight="regular">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                <path d="M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Z"></path>
+                            </svg>
+                        </div>
+                        <p class="text-[#4574a1] text-xs font-medium leading-normal tracking-[0.015em]">Projects</p>
+                    </a>
+                    
+                    <a href="#" class="flex flex-col items-center flex-1 text-center" onclick="navigateTo('hrms')">
+                        <div class="text-[#0c151d] flex size-12 shrink-0 items-center justify-center mb-1" data-icon="Briefcase" data-size="24px" data-weight="regular">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                <path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"></path>
+                            </svg>
+                        </div>
+                        <p class="text-[#4574a1] text-xs font-medium leading-normal tracking-[0.015em]">HRMS</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation functions
+        const pages = {
+            'dashboard': document.getElementById('dashboard-page'),
+            'admin-panel': document.getElementById('admin-panel-page'),
+            'add-admin': document.getElementById('add-admin-page'),
+            'edit-admin': document.getElementById('edit-admin-page'),
+            'employee-management': document.getElementById('employee-management-page'),
+            'add-employee': document.getElementById('add-employee-page'),
+            'employee-profile': document.getElementById('employee-profile-page'),
+            'projects': document.getElementById('projects-page'),
+            'add-project': document.getElementById('add-project-page'),
+            'project-details': document.getElementById('project-details-page'),
+            'hrms': document.getElementById('hrms-page'),
+            'leave-management': document.getElementById('dashboard-page'), // Placeholder
+            'payroll-management': document.getElementById('dashboard-page'), // Placeholder
+            'benefits-administration': document.getElementById('dashboard-page') // Placeholder
+        };
+        
+        const navbar = document.getElementById('navbar');
+        const backButton = document.getElementById('back-button');
+        const pageTitle = document.getElementById('page-title');
+        
+        let navigationHistory = ['dashboard'];
+        
+        function navigateTo(pageName) {
+            // Hide all pages
+            Object.values(pages).forEach(page => {
+                page.classList.add('hidden');
+                page.classList.remove('active');
+            });
+            
+            // Show the requested page
+            if (pages[pageName]) {
+                pages[pageName].classList.remove('hidden');
+                pages[pageName].classList.add('active');
+                
+                // Update page title
+                let title = '';
+                switch(pageName) {
+                    case 'dashboard':
+                        title = 'Dashboard';
+                        break;
+                    case 'admin-panel':
+                        title = 'Admin Panel';
+                        break;
+                    case 'add-admin':
+                        title = 'Add New Admin';
+                        break;
+                    case 'edit-admin':
+                        title = 'Edit Admin';
+                        break;
+                    case 'employee-management':
+                        title = 'Employee Management';
+                        break;
+                    case 'add-employee':
+                        title = 'Add Employee';
+                        break;
+                    case 'employee-profile':
+                        title = 'Employee Profile';
+                        break;
+                    case 'projects':
+                        title = 'Projects';
+                        break;
+                    case 'add-project':
+                        title = 'Add Project';
+                        break;
+                    case 'project-details':
+                        title = 'Project Details';
+                        break;
+                    case 'hrms':
+                        title = 'HRMS';
+                        break;
+                    case 'leave-management':
+                        title = 'Leave Management';
+                        break;
+                    case 'payroll-management':
+                        title = 'Payroll Management';
+                        break;
+                    case 'benefits-administration':
+                        title = 'Benefits Administration';
+                        break;
+                    default:
+                        title = pageName.charAt(0).toUpperCase() + pageName.slice(1).replace('-', ' ');
+                }
+                
+                pageTitle.textContent = title;
+                
+                // Update navigation history
+                navigationHistory.push(pageName);
+                
+                // Show back button if we're not on the dashboard
+                if (pageName !== 'dashboard') {
+                    backButton.classList.remove('hidden');
+                } else {
+                    backButton.classList.add('hidden');
+                }
+            }
+        }
+        
+        function navigateBack() {
+            if (navigationHistory.length > 1) {
+                navigationHistory.pop();
+                const previousPage = navigationHistory[navigationHistory.length - 1];
+                navigateTo(previousPage);
+            }
+        }
+        
+        function saveAdminChanges() {
+            alert('Admin changes saved successfully!');
+            navigateBack();
+        }
+        
+        // Initialize the app with the dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            navigateTo('dashboard');
+            
+            // Back button functionality
+            backButton.addEventListener('click', navigateBack);
+        });
+    </script>
+</body>
+</html>
